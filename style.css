@@ -1168,17 +1168,17 @@ a.cert-name:hover { color: var(--accent); }
 /* ---------- the switch: a mark with a hairline ring, findable at a glance ---------- */
 
 .theme-toggle {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   color: var(--ink-soft);
   border: 1px solid var(--ink-rule);
   border-radius: 50%;
   opacity: 0.75;
 }
 
-.utility { height: 30px; }
+.utility { height: 36px; }
 
-.theme-icon { width: 16px; height: 16px; }
+.theme-icon { width: 19px; height: 19px; }
 
 .theme-toggle:hover { opacity: 1; color: var(--accent); border-color: var(--accent); }
 
