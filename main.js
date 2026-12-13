@@ -62,34 +62,3 @@
 
   paint();
 })();
-
-// A restrained entrance for the sections below the first screen. Skipped
-// entirely when the reader has asked for less motion, or has no observer.
-(function () {
-  if (!("IntersectionObserver" in window)) return;
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  var sections = document.querySelectorAll("main section");
-  if (!sections.length) return;
-
-  var fold = window.innerHeight * 0.85;
-  var pending = [];
-  for (var i = 0; i < sections.length; i++) {
-    if (sections[i].getBoundingClientRect().top > fold) pending.push(sections[i]);
-  }
-  if (!pending.length) return;
-
-  var observer = new IntersectionObserver(function (entries) {
-    for (var j = 0; j < entries.length; j++) {
-      if (entries[j].isIntersecting) {
-        entries[j].target.classList.add("in");
-        observer.unobserve(entries[j].target);
-      }
-    }
-  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
-
-  for (var k = 0; k < pending.length; k++) {
-    pending[k].classList.add("reveal");
-    observer.observe(pending[k]);
-  }
-})();

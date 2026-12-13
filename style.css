@@ -1164,3 +1164,32 @@ a.cert-name:hover { color: var(--accent); }
   .cert-name::after { content: "" !important; }
   .certs li { margin: 0 0 2pt; }
 }
+
+/* ---------- the switch: a mark with a hairline ring, findable at a glance ---------- */
+
+.theme-toggle {
+  width: 30px;
+  height: 30px;
+  color: var(--ink-soft);
+  border: 1px solid var(--ink-rule);
+  border-radius: 50%;
+  opacity: 0.75;
+}
+
+.utility { height: 30px; }
+
+.theme-icon { width: 16px; height: 16px; }
+
+.theme-toggle:hover { opacity: 1; color: var(--accent); border-color: var(--accent); }
+
+/* ---------- the page sits still ---------- */
+
+.reveal, .reveal.in { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+body, .plate-inner, .index-row, .mark-box, .facts dd, .item, .entry, .cert-name, .mail a {
+  transition: none !important;
+}
+
+/* space where the ornaments used to sit */
+section { margin-top: 34px; }
+@media (max-width: 620px) { section { margin-top: 26px; } }
