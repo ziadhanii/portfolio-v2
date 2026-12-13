@@ -258,6 +258,13 @@ a:hover { text-decoration-thickness: 2.4px; }
 
 .nb { white-space: nowrap; }
 
+/* the load-bearing words, picked out the same way everywhere */
+.pick {
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
 .plate h1 {
   margin: 0 0 7px;
   font-size: clamp(27px, 3.6vw, 38px);
