@@ -44,9 +44,11 @@
   var button = document.getElementById("theme-toggle");
   if (!button) return;
 
+  var label = button.querySelector(".theme-label");
+
   function paint() {
     var dark = root.getAttribute("data-theme") === "dark";
-    button.textContent = dark ? "Light" : "Dark";
+    if (label) label.textContent = dark ? "Light" : "Dark";
     button.setAttribute("aria-pressed", dark ? "true" : "false");
     button.setAttribute("aria-label", dark ? "Switch to the light printing" : "Switch to the dark printing");
   }
