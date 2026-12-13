@@ -1193,3 +1193,18 @@ body, .plate-inner, .index-row, .mark-box, .facts dd, .item, .entry, .cert-name,
 /* space where the ornaments used to sit */
 section { margin-top: 34px; }
 @media (max-width: 620px) { section { margin-top: 26px; } }
+
+/* ---------- the name sets itself once, when the page opens ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .plate h1 { animation: set-name 0.42s ease-out both; }
+
+  @keyframes set-name {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate h1 { animation: none; }
+}
