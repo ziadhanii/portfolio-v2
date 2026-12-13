@@ -1200,11 +1200,20 @@ section { margin-top: 34px; }
   .plate h1 { animation: set-name 0.42s ease-out both; }
 
   @keyframes set-name {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: none; }
+    from { transform: translateY(7px); }
+    to { transform: none; }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .plate h1 { animation: none; }
+}
+
+/* ---------- burgundy on the facts that matter, a few per section ---------- */
+
+.key { color: var(--accent); font-weight: 700; }
+
+@media print {
+  .key { color: #7a241f; }
+  .plate h1 { animation: none !important; }
 }
