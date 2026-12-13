@@ -1310,3 +1310,22 @@ section { margin-top: 34px; }
   .item > ul > li { padding-left: 1.2em; }
   .item > ul > li::before { left: -1.2em; width: 1.2em; }
 }
+
+/* ---------- the projects set as a balanced spread, the lead one across both ---------- */
+
+@media (min-width: 1060px) {
+  #projects .col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 58px;
+    row-gap: 26px;
+    column-count: 1;
+  }
+
+  #projects .col > * { grid-column: 1 / -1; }
+  #projects .col > .item { grid-column: auto; }
+  #projects .col > .item:first-of-type,
+  #projects .col > .item:nth-of-type(3) { grid-column: 1 / -1; }
+  #projects .col > .squiggle { display: none; }
+  #projects .col > .col-rule { display: none; }
+}
