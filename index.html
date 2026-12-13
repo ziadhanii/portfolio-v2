@@ -324,8 +324,14 @@
         <p class="sub">ITI graduation project, six people, I led it.</p>
         <p class="body">Pharmacy ordering: photograph a prescription, an AI reads it and builds a cart a pharmacist approves. Separate dashboards for pharmacies, suppliers, drivers and admins.</p>
         <ul>
-          <li><span class="mark-box">Audit agent</span>: a vision model reads the prescription, checks the catalogue, builds the cart, waits for a pharmacist.</li>
-          <li>Semantic Kernel workflows, custom plugins, routing across Gemini, Groq and OpenRouter with circuit-breaker fallback.</li>
+          <li>Seven agents on Semantic Kernel, routed across Gemini, Groq and OpenRouter with circuit-breaker fallback.</li>
+          <li>Vision reader: Gemini turns a photo of a handwritten prescription into medicine names, doses and instructions.</li>
+          <li>Audit agent: checks the parsed prescription against the catalogue, builds the cart, then waits for a pharmacist.</li>
+          <li>Clinical safety agent: flags two drugs that should not be taken together, and any allergy.</li>
+          <li>Patient care agent: answers the patient's questions in the chat.</li>
+          <li>Inventory check agent: searches other branches when one pharmacy cannot fill the order.</li>
+          <li>Route agent: picks the shortest delivery route when an order splits across branches.</li>
+          <li>Forecasting agent: predicts coming shortages and suggests reorder points for the pharmacy admin.</li>
           <li><span class="mark-box">486 commits</span> of mine: <b class="key">224 on the backend, 262 on the frontend</b>.</li>
           <li><span class="circled snug">201 endpoints<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span>, <b class="key">48 controllers, 42 tables, 64 migrations</b>.</li>
           <li>Carts split across branches by stock and OSRM distance.</li>
@@ -399,7 +405,7 @@
         <dt>AI</dt>
         <dd>Semantic Kernel agents (custom plugins, routing across Gemini, Groq and OpenRouter, circuit-breaker fallback), prescription audit agent with vision extraction, RAG over Qdrant, MCP</dd>
         <dt>Microsoft business apps</dt>
-        <dd><span class="circled snug">Dynamics 365 CRM<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span> (Dataverse, security roles, SLAs), Power Platform (Power Apps, Power Automate, <span class="mark-box">Power BI</span>)</dd>
+        <dd>Dynamics 365 CRM (Dataverse, security roles, SLAs), Power Platform (Power Apps, Power Automate, Power BI)</dd>
         <dt>Architecture and practice</dt>
         <dd>Agile, clean architecture, CQRS, concurrency with goroutines and channels, dependency injection, design patterns, event-driven architecture, LINQ, OOP, repository pattern, SOLID, unit testing</dd>
         <dt>Cloud and tools</dt>
@@ -454,7 +460,7 @@
     </svg>
 
     <div class="col">
-      <p class="body cert-count"><span class="circled">Four<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span>, every one verifiable.</p>
+      <p class="body cert-count"><span class="circled snug">Four<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span>, every one verifiable.</p>
       <ul class="certs">
         <li>
           <a class="cert-name" href="https://learn.microsoft.com/api/credentials/share/en-us/36532137/5578A1AF30A3C7F1?sharingId=785E2E203AE2BD61">Microsoft Certified: AI Business Professional</a>
