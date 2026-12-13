@@ -1228,32 +1228,4 @@ section { margin-top: 34px; }
   color: var(--muted);
 }
 
-/* ---------- each project keeps its own spine, with the bullets hanging off it ---------- */
-
-.item {
-  position: relative;
-  padding-left: 7px;
-  border-left: 1.5px solid rgba(122, 36, 31, 0.26);
-}
-
-.item > ul > li { position: relative; }
-
-.item > ul > li::before {
-  content: "";
-  position: absolute;
-  left: -1.5em;
-  top: 0.72em;
-  width: 1.5em;
-  height: 1px;
-  background: rgba(122, 36, 31, 0.4);
-}
-
-.item > ul > li { padding-left: 1.1em; }
-
-:root[data-theme="dark"] .item { border-left-color: rgba(228, 145, 122, 0.34); }
-:root[data-theme="dark"] .item > ul > li::before { background: rgba(228, 145, 122, 0.45); }
-
-/* the column's own rule is replaced by the per-project spines */
-.col { background-image: none; padding-left: 0; }
-
 .cert-count { margin: 6px 0 14px; font-size: 15.5px; color: var(--muted); }
