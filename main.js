@@ -37,3 +37,26 @@
     }
   });
 })();
+
+// The switch: remember the choice, and say which way it will go next.
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  if (!button) return;
+
+  function paint() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    button.textContent = dark ? "Light" : "Dark";
+    button.setAttribute("aria-pressed", dark ? "true" : "false");
+    button.setAttribute("aria-label", dark ? "Switch to the light printing" : "Switch to the dark printing");
+  }
+
+  button.addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark";
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+    try { localStorage.setItem("theme", dark ? "light" : "dark"); } catch (err) {}
+    paint();
+  });
+
+  paint();
+})();

@@ -655,3 +655,150 @@ li::before {
   .subtitle { font-size: 10px; letter-spacing: 0.09em; }
   .meta { font-size: 9px; letter-spacing: 0.05em; }
 }
+
+/* ---------- the switch ---------- */
+
+.utility {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 0 2px;
+}
+
+.theme-toggle {
+  font: inherit;
+  font-size: 11.5px;
+  font-variant: small-caps;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted var(--rule);
+  padding: 2px 1px 3px;
+  cursor: pointer;
+}
+
+.theme-toggle:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ---------- the second printing: same book, dark stock ---------- */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #16120e;
+  --paper-deep: #1e1913;
+  --ink: #f0e7d7;
+  --ink-soft: #ded2bf;
+  --muted: #b3a68f;
+  --rule: #b08f55;
+  --ink-rule: #cdbfa6;
+  --accent: #e4917a;
+  --gold: #c79b52;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #16120e;
+    --paper-deep: #1e1913;
+    --ink: #f0e7d7;
+    --ink-soft: #ded2bf;
+    --muted: #b3a68f;
+    --rule: #b08f55;
+    --ink-rule: #cdbfa6;
+    --accent: #e4917a;
+    --gold: #c79b52;
+  }
+}
+
+:root[data-theme="dark"] body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05' fill='%23ffffff'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] .col {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='140'%3E%3Cpath d='M7 0 C 5.6 18, 8.4 34, 7 52 C 5.8 70, 8.2 88, 7 106 C 6 120, 7.6 130, 7 140' fill='none' stroke='%23e4917a' stroke-width='1.5' stroke-linecap='round' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] .plate { background: rgba(240, 216, 170, 0.05); }
+:root[data-theme="dark"] .idx-dots { border-bottom-color: rgba(240, 230, 210, 0.26); }
+:root[data-theme="dark"] ::selection { background: #3b3021; color: var(--ink); }
+:root[data-theme="dark"] .skip { background: var(--paper-deep); }
+
+/* ---------- large screens: a wider spread, set in two columns ---------- */
+
+@media (min-width: 1060px) {
+  :root { --measure: 1040px; }
+
+  body { font-size: 19px; }
+
+  .wrap { padding: 0 44px; }
+
+  .utility { padding-top: 20px; }
+
+  .plate-inner { gap: 26px; padding: 20px 22px; }
+
+  .portrait { width: 148px; padding: 8px; }
+
+  .plate h1 { font-size: clamp(30px, 3.2vw, 40px); }
+
+  .subtitle { font-size: 13.5px; }
+
+  .meta { font-size: 11.5px; }
+
+  .index-row { font-size: 16.5px; }
+
+  .lede { font-size: 21.5px; }
+
+  .avail { max-width: 760px; margin-left: auto; }
+
+  #projects .col,
+  #experience .col {
+    column-count: 2;
+    column-gap: 58px;
+    column-rule: 1px solid rgba(122, 36, 31, 0.16);
+  }
+
+  :root[data-theme="dark"] #projects .col,
+  :root[data-theme="dark"] #experience .col {
+    column-rule-color: rgba(228, 145, 122, 0.22);
+  }
+
+  #projects .col > *,
+  #experience .entry { break-inside: avoid; }
+
+  #stack .facts { column-count: 2; column-gap: 58px; }
+
+  .facts dt { break-after: avoid; }
+
+  #certs .certs { column-count: 2; column-gap: 58px; }
+
+  .certs li { break-inside: avoid; }
+
+  .item h3,
+  .entry h3 { font-size: 21px; }
+}
+
+@media (min-width: 1320px) {
+  :root { --measure: 1260px; }
+
+  body { font-size: 20px; }
+
+  #projects .col,
+  #experience .col,
+  #stack .facts,
+  #certs .certs { column-gap: 64px; }
+
+  .plate-inner { gap: 30px; padding: 22px 26px; }
+
+  .portrait { width: 164px; }
+
+  .lede { font-size: 22.5px; }
+}
+
+/* certification names carry their own verification link */
+a.cert-name {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.2px;
+  text-underline-offset: 3px;
+}
+
+a.cert-name:hover { color: var(--accent); }

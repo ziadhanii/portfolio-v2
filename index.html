@@ -3,30 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ziad Hany El-Desoky | .NET and full-stack developer</title>
-<meta name="description" content="Ziad Hany El-Desoky, junior .NET and full-stack developer in Cairo, Egypt. ASP.NET Core, Angular and Go projects. Available now.">
+<title>Ziad Hany El-Desoky | Full-stack developer</title>
+<meta name="description" content="Ziad Hany El-Desoky, junior full-stack developer in Cairo, Egypt. ASP.NET Core, Angular and Go projects. Available now.">
 <meta name="author" content="Ziad Hany El-Desoky">
 <link rel="canonical" href="https://ziadhanii.github.io/portfolio-v2/">
 
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Ziad Hany El-Desoky">
-<meta property="og:title" content="Ziad Hany El-Desoky | .NET and full-stack developer">
-<meta property="og:description" content="Junior .NET and full-stack developer in Cairo, Egypt. ASP.NET Core, Angular and Go projects. Available now.">
+<meta property="og:title" content="Ziad Hany El-Desoky | Full-stack developer">
+<meta property="og:description" content="Junior full-stack developer in Cairo, Egypt. ASP.NET Core, Angular and Go projects. Available now.">
 <meta property="og:url" content="https://ziadhanii.github.io/portfolio-v2/">
 <meta property="og:image" content="https://ziadhanii.github.io/portfolio-v2/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ziad Hany El-Desoky, junior .NET and full-stack developer, Cairo, Egypt">
+<meta property="og:image:alt" content="Ziad Hany El-Desoky, junior full-stack developer, Cairo, Egypt">
 <meta property="og:locale" content="en_US">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ziad Hany El-Desoky | .NET and full-stack developer">
-<meta name="twitter:description" content="Junior .NET and full-stack developer in Cairo, Egypt. ASP.NET Core, Angular and Go projects. Available now.">
+<meta name="twitter:title" content="Ziad Hany El-Desoky | Full-stack developer">
+<meta name="twitter:description" content="Junior full-stack developer in Cairo, Egypt. ASP.NET Core, Angular and Go projects. Available now.">
 <meta name="twitter:image" content="https://ziadhanii.github.io/portfolio-v2/assets/og.png">
-<meta name="twitter:image:alt" content="Ziad Hany El-Desoky, junior .NET and full-stack developer, Cairo, Egypt">
+<meta name="twitter:image:alt" content="Ziad Hany El-Desoky, junior full-stack developer, Cairo, Egypt">
 <meta name="twitter:creator" content="@ziad_hanii">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf8f1'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='22' fill='%237a241f' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("theme");
+    if (!saved) {
+      saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", saved);
+  } catch (err) {}
+})();
+</script>
 <link rel="stylesheet" href="style.css">
 
 <script type="application/ld+json">
@@ -37,7 +48,7 @@
       "@type": "Person",
       "@id": "https://ziadhanii.github.io/portfolio-v2/#person",
       "name": "Ziad Hany El-Desoky",
-      "jobTitle": "Junior .NET and full-stack developer",
+      "jobTitle": "Junior full-stack developer",
       "description": "Full-stack developer in Cairo, Egypt, working in ASP.NET Core, Angular and Go.",
       "url": "https://ziadhanii.github.io/portfolio-v2/",
       "image": "https://ziadhanii.github.io/portfolio-v2/assets/portrait-640.jpg",
@@ -122,6 +133,9 @@
 
 <header class="masthead">
   <div class="wrap">
+    <div class="utility">
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">Dark</button>
+    </div>
     <div class="plate">
       <svg class="plate-frame" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d="M7 5 C 120 3 240 6.6 360 4.6 C 468 2.8 540 5.8 592 4.2 C 594.6 60 591 120 593.4 165 C 594.2 182 591.6 192 592.4 195.2 C 470 197 350 194.4 230 196.4 C 140 197.8 62 194.6 7.4 196.2 C 5 145 8 92 6 50 C 4.6 28 7.6 16 7 5 Z"/>
@@ -132,7 +146,7 @@
                srcset="assets/portrait-320.jpg 320w, assets/portrait-640.jpg 640w"
                sizes="(max-width: 460px) 82px, 124px"
                width="124" height="124"
-               alt="Ziad Hany El-Desoky, photographed in warm afternoon light"
+               alt="Ziad Hany El-Desoky"
                decoding="async">
           <svg class="portrait-frame" viewBox="0 0 120 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path d="M3.4 4.2 C 40 2.6 80 5.2 116.8 3.4 C 118.4 40 116.6 80 118.2 116.2 C 82 117.8 42 115.6 3.6 117.4 C 2 80 4.2 42 3.4 4.2 Z"/>
@@ -140,7 +154,7 @@
         </div>
         <div class="plate-text">
           <h1>Ziad Hany <span class="nb">El-Desoky</span></h1>
-          <p class="subtitle">Junior .NET and full-stack developer</p>
+          <p class="subtitle">Junior full-stack developer</p>
           <svg class="drawn plate-rule" viewBox="0 0 600 7" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path d="M3 3.4 C 90 1.8 160 5 246 3.2 C 336 1.4 408 5 492 3.4 C 540 2.4 572 3.9 597 3"/>
           </svg>
@@ -322,20 +336,20 @@
     <div class="col">
       <ul class="certs">
         <li>
-          <span class="cert-name">Microsoft Certified: AI Business Professional</span>
-          <span class="cert-meta">Microsoft · earned 12 December 2026 · credential 5578A1AF30A3C7F1 · certification 78993J-4A2E92</span>
+          <a class="cert-name" href="https://learn.microsoft.com/api/credentials/share/en-us/36532137/5578A1AF30A3C7F1?sharingId=785E2E203AE2BD61">Microsoft Certified: AI Business Professional</a>
+          <span class="cert-meta">Earned 12 December 2026 · credential <span class="nb">5578A1AF30A3C7F1</span> · certification <span class="nb">78993J-4A2E92</span></span>
         </li>
         <li>
-          <span class="cert-name">Microsoft Certified: AI Transformation Leader</span>
-          <span class="cert-meta">Microsoft · earned 10 December 2026 · credential F755255B550C3D90 · certification 68E6CW-858B4D</span>
+          <a class="cert-name" href="https://learn.microsoft.com/api/credentials/share/en-us/36532137/F755255B550C3D90?sharingId=785E2E203AE2BD61">Microsoft Certified: AI Transformation Leader</a>
+          <span class="cert-meta">Earned 10 December 2026 · credential <span class="nb">F755255B550C3D90</span> · certification <span class="nb">68E6CW-858B4E</span></span>
         </li>
         <li>
-          <span class="cert-name">Intelligent Applications Builder Associate (AB-410)</span>
-          <span class="cert-meta">Microsoft · earned October 2026</span>
+          <a class="cert-name" href="https://learn.microsoft.com/api/credentials/share/en-us/36532137/12D8AA755DAE0E9B?sharingId=785E2E203AE2BD61">Microsoft Certified: Intelligent Applications Builder Associate <span class="nb">(AB-410)</span></a>
+          <span class="cert-meta">Earned 12 October 2026 · expires 13 October 2027</span>
         </li>
         <li>
-          <span class="cert-name">Agentic AI Developer (GH-600)</span>
-          <span class="cert-meta">GitHub · earned August 2026</span>
+          <a class="cert-name" href="https://learn.microsoft.com/api/credentials/share/en-us/ziad-hany/5DB39726E95AACE6?sharingId=ACE7AD85AB88E29">GitHub Certified: Agentic AI Developer <span class="nb">(GH-600)</span></a>
+          <span class="cert-meta">Earned 18 August 2026</span>
         </li>
       </ul>
     </div>
@@ -352,7 +366,7 @@
     </svg>
 
     <div class="col">
-      <p class="body">I am open to junior .NET and full-stack roles in Cairo, on site or remote.</p>
+      <p class="body">I am open to junior full-stack roles in Cairo, on site or remote.</p>
       <p class="mail"><span class="mailwrap"><a href="mailto:ziadha.desoky@gmail.com">ziadha.desoky@gmail.com</a><svg class="drawn underline" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path d="M2 4.6 C 96 2.8 180 6.2 268 4.2 C 356 2.4 442 6 512 4 C 548 3 574 4.8 598 4"/>
         </svg></span><button class="copy" type="button" data-copy="ziadha.desoky@gmail.com" aria-label="Copy email address">copy</button></p>
