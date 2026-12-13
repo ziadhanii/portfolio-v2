@@ -1217,3 +1217,13 @@ section { margin-top: 34px; }
   .key { color: #7a241f; }
   .plate h1 { animation: none !important; }
 }
+
+/* the availability note: one quiet line, set with the body, not apart from it */
+.avail {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  font-style: normal;
+  text-align: left;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
