@@ -2,20 +2,28 @@
    White paper, dark ink, one accent, rules and marks drawn by hand.
    Plain CSS. No shadows, no gradients, no animation, no icons, no webfonts. */
 
-/* ---------- the type: one variable serif, subset and self-hosted ---------- */
+/* ---------- the type: a Palatino for every machine, subset and self-hosted ---------- */
 
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("assets/fonts/source-serif-4.woff2") format("woff2-variations");
-  font-weight: 200 900;
+  font-family: "Pagella";
+  src: url("assets/fonts/pagella-regular.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("assets/fonts/source-serif-4-italic.woff2") format("woff2-variations");
-  font-weight: 200 900;
+  font-family: "Pagella";
+  src: url("assets/fonts/pagella-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pagella";
+  src: url("assets/fonts/pagella-italic.woff2") format("woff2");
+  font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
@@ -41,7 +49,7 @@ body {
   /* a faint paper fibre, so the page is not a blank screen */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
   color: var(--ink);
-  font-family: "Source Serif 4", "Palatino Linotype", Palatino, "Book Antiqua",
+  font-family: "Pagella", "Palatino Linotype", Palatino, "Book Antiqua",
     "URW Palladio L", Georgia, "Times New Roman", Times, serif;
   font-size: 18px;
   line-height: 1.62;
@@ -939,25 +947,25 @@ a.cert-name:hover { color: var(--accent); }
    the theme switch above the plate; the switch now sits in a 16px row and the
    padding is nearly gone, so the plate begins at the top of the page */
 
-.masthead { padding-top: 8px; }
+.masthead { padding-top: 26px; }
 
 .utility { padding: 0; }
 
 .index { margin-top: 12px; }
 
-.lede { margin-top: 14px; }
+.lede { margin-top: 20px; }
 
 @media (max-width: 620px) {
-  .masthead { padding-top: 6px; }
+  .masthead { padding-top: 18px; }
   .index { margin-top: 10px; }
-  .lede { margin-top: 12px; }
+  .lede { margin-top: 16px; }
 }
 
 @media (min-width: 1060px) {
-  .masthead { padding-top: 10px; }
+  .masthead { padding-top: 26px; }
   .utility { padding: 0; }
   .index { margin-top: 0; }
-  .lede { margin-top: 14px; }
+  .lede { margin-top: 20px; }
 }
 
 /* a mark followed by punctuation sits tight against it */
@@ -994,7 +1002,7 @@ a.cert-name:hover { color: var(--accent); }
   .plate { display: flex; height: 100%; }
   .plate-inner { flex: 1 1 auto; gap: 26px; padding: 20px 22px; }
 
-  .portrait { width: 168px; }
+  .portrait { width: 192px; }
 
   .plate h1 { font-size: clamp(31px, 3.1vw, 41px); }
 
