@@ -196,16 +196,6 @@ a:hover { text-decoration-thickness: 2.4px; }
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  filter: saturate(0.94) contrast(1.01);
-}
-
-.portrait::after {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  background: var(--paper);
-  opacity: 0.06;
-  pointer-events: none;
 }
 
 .portrait-frame {
@@ -313,6 +303,47 @@ a:hover { text-decoration-thickness: 2.4px; }
 
 .index-row:hover .idx-title { text-decoration: underline; text-decoration-color: var(--accent); }
 .index-row:hover .idx-note { color: var(--accent); }
+
+
+/* ---------- facts list, certifications, also-public ---------- */
+
+.facts { margin: 0; }
+.facts dt {
+  margin: 15px 0 0;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  font-size: 14.5px;
+  color: var(--accent);
+}
+.facts dt:first-child { margin-top: 0; }
+.facts dd {
+  margin: 2px 0 0;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.certs { list-style: none; margin: 0; padding: 0; }
+.certs li { margin: 0 0 18px; padding-left: 14px; border-left: 1.5px solid rgba(122,36,31,0.3); }
+.certs li::before { content: none; }
+.certs li:last-child { margin-bottom: 0; }
+.cert-name { display: block; font-size: 17px; font-weight: 700; line-height: 1.35; }
+.cert-meta { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muted); letter-spacing: 0.01em; }
+.cert { margin: 6px 0 0; font-size: 15.5px; }
+.cert strong {
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-right: 7px;
+}
+.cert a { color: inherit; }
+
+.also {
+  margin: 26px 0 0;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--muted);
+}
 
 /* ---------- intro ---------- */
 
@@ -567,10 +598,7 @@ li::before {
 /* ---------- printed-page justification ---------- */
 
 @media (min-width: 640px) {
-  .body {
-    text-align: justify;
-    hyphens: auto;
-  }
+  .body { hyphens: auto; }
 }
 
 /* ---------- small screens ---------- */
@@ -585,8 +613,6 @@ li::before {
   .plate-inner { gap: 16px; padding: 16px 15px; }
 
   .portrait { width: 88px; padding: 5px; }
-
-  .portrait::after { inset: 5px; }
 
   .plate h1 { font-size: clamp(22px, 6.6vw, 27px); margin: 0 0 6px; }
 

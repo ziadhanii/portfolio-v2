@@ -68,7 +68,7 @@
           "item": {
             "@type": "SoftwareSourceCode",
             "name": "PharmaLink",
-            "description": "Pharmacy ordering platform with an AI prescription pipeline, built as an ITI graduation project.",
+            "description": "Pharmacy ordering platform with an AI prescription pipeline and an installable PWA front end, built as an ITI graduation project.",
             "url": "https://pharma-link-front-end.vercel.app/",
             "codeRepository": "https://github.com/ziadhanii/PharmaLink-Backend",
             "programmingLanguage": ["C#", "TypeScript"],
@@ -151,13 +151,19 @@
 
     <nav class="index" aria-label="Contents">
       <a class="index-row" href="#projects">
-        <span class="idx-num">I.</span><span class="idx-title">Projects</span><span class="idx-dots" aria-hidden="true"></span><span class="idx-note">four, three stacks</span>
+        <span class="idx-num">I.</span><span class="idx-title">Projects</span><span class="idx-dots" aria-hidden="true"></span><span class="idx-note">four, one live</span>
+      </a>
+      <a class="index-row" href="#stack">
+        <span class="idx-num">II.</span><span class="idx-title">What I work with</span><span class="idx-dots" aria-hidden="true"></span><span class="idx-note">six stacks</span>
       </a>
       <a class="index-row" href="#experience">
-        <span class="idx-num">II.</span><span class="idx-title">Experience</span><span class="idx-dots" aria-hidden="true"></span><span class="idx-note">2021 to 2026</span>
+        <span class="idx-num">III.</span><span class="idx-title">Experience</span><span class="idx-dots" aria-hidden="true"></span><span class="idx-note">2021 to 2026</span>
+      </a>
+      <a class="index-row" href="#certs">
+        <span class="idx-num">IV.</span><span class="idx-title">Certifications</span><span class="idx-dots" aria-hidden="true"></span><span class="idx-note">four, Microsoft and GitHub</span>
       </a>
       <a class="index-row" href="#contact">
-        <span class="idx-num">III.</span><span class="idx-title">Contact</span><span class="idx-dots" aria-hidden="true"></span><span class="idx-note">one address</span>
+        <span class="idx-num">V.</span><span class="idx-title">Contact</span><span class="idx-dots" aria-hidden="true"></span><span class="idx-note">one address</span>
       </a>
     </nav>
   </div>
@@ -165,7 +171,7 @@
 
 <main id="main" class="wrap">
 
-  <p class="lede">I build web applications <span class="circled">end to end<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span>: the API, the database, and the interface.</p>
+  <p class="lede">PharmaLink, the pharmacy platform I led: <span class="circled">201 endpoints<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span> over 42 tables, 486 commits of mine, and it installs on a phone as an app.</p>
 
   <p class="avail"><svg class="tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.4 9.2 L6 12.4 L13.6 3.2"/></svg>Looking for a junior .NET or full-stack role. I can start immediately.</p>
 
@@ -184,13 +190,17 @@
       <article class="item">
         <h3>PharmaLink</h3>
         <svg class="mark-underline" viewBox="0 0 150 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 5.2 C 32 3.2 66 6.6 100 4.6 C 120 3.4 136 5.2 148 4.2"/></svg>
-        <p class="sub">ITI graduation project, which I led.</p>
-        <p class="body">A pharmacy ordering platform. A patient uploads a photo of a prescription; an AI pipeline reads it and builds a cart that a pharmacist approves.</p>
+        <p class="sub">ITI graduation project, six people, I led it.</p>
+        <p class="body">A pharmacy ordering platform: a patient photographs a prescription, an AI pipeline reads it and builds a cart a pharmacist approves. Pharmacies, suppliers, drivers and admins each get their own dashboard.</p>
         <ul>
-          <li><span class="mark-box">482 commits</span>, 222 on the backend and 260 on the frontend.</li>
-          <li>AI workflows in Microsoft Semantic Kernel; orders split across branches by stock and distance.</li>
+          <li><span class="mark-box">486 commits</span> of mine: 224 on the backend, 262 on the frontend.</li>
+          <li>201 endpoints across 48 controllers, 42 tables, 64 EF Core migrations.</li>
+          <li>Semantic Kernel 1.78 agent workflows with provider failover (Gemini, OpenRouter, Groq) and Qdrant retrieval over the drug catalogue.</li>
+          <li>A cart splits across branches by stock and OSRM driving distance.</li>
+          <li>Four SignalR hubs for inventory, delivery, reminders and notifications; Hangfire for scheduled work.</li>
+          <li>Installs as a PWA: the Angular service worker precaches the app shell, caches API responses for a day, and the app takes push notifications, a custom install prompt, icon badges for medicine reminders and maskable icons.</li>
         </ul>
-        <p class="stack">Stack: ASP.NET Core (.NET 10), Angular, SQL Server, Redis, Semantic Kernel.</p>
+        <p class="stack">Stack: ASP.NET Core on .NET 10, EF Core 10, SQL Server, Redis, Hangfire, SignalR, Semantic Kernel 1.78, Qdrant, Angular 22, PrimeNG 21, Tailwind 4.</p>
         <p class="item-links"><a href="https://pharma-link-front-end.vercel.app/">Live demo</a><svg class="arrow" viewBox="0 0 22 11" aria-hidden="true" focusable="false"><path d="M1 7.4 C 7 5.2 13 4.6 19 5.2"/><path d="M15.2 1.8 L19.4 5.2 L14.8 8.4"/></svg><span class="sep">·</span><a href="https://github.com/ziadhanii/PharmaLink-Backend">Backend</a><span class="sep">·</span><a href="https://github.com/ziadhanii/PharmaLink-Frontend">Frontend</a></p>
       </article>
 
@@ -200,37 +210,67 @@
         <h3>Restaurants-API</h3>
         <p class="body">A REST API for restaurants and their dishes.</p>
         <ul>
-          <li>Clean architecture across four projects, with MediatR, EF Core over SQL Server and ASP.NET Identity.</li>
+          <li>Ten endpoints over three controllers, split across four projects in clean architecture.</li>
+          <li>MediatR for requests, FluentValidation on input, EF Core over SQL Server, ASP.NET Identity for accounts.</li>
         </ul>
-        <p class="stack">Stack: C#, .NET 10, EF Core, SQL Server.</p>
+        <p class="stack">Stack: C#, .NET 10, EF Core, SQL Server, MediatR.</p>
         <p class="item-links"><a href="https://github.com/ziadhanii/Restaurants-API">Code</a></p>
       </article>
 
       <svg class="squiggle" viewBox="0 0 88 7" aria-hidden="true" focusable="false"><path d="M2 3.2 C 16 5.2 28 2.4 42 4.4 C 56 6.1 70 2.9 86 4.2"/></svg>
 
       <article class="item">
-        <h3>Portfolio app</h3>
-        <p class="body">An Angular site with an admin dashboard for editing the content.</p>
+        <h3>RealWorld API</h3>
+        <p class="body">A Go backend for the RealWorld social publishing spec.</p>
         <ul>
-          <li>Angular 19; projects pulled from GitHub.</li>
+          <li>Fiber v3.7 on Go 1.26, JWT v5 auth, MongoDB driver, Swagger docs served from the app.</li>
+          <li>Signup, signin and profile endpoints, with request validation and password hashing.</li>
         </ul>
-        <p class="stack">Stack: Angular, TypeScript, SCSS.</p>
-        <p class="item-links"><a href="https://github.com/ziadhanii/Portfolio-Client">Code</a></p>
+        <p class="stack">Stack: Go 1.26, Fiber v3, MongoDB, JWT, Swagger.</p>
+        <p class="item-links"><a href="https://github.com/ziadhanii/realworld-go-vue">Code</a></p>
       </article>
 
       <svg class="squiggle" viewBox="0 0 88 7" aria-hidden="true" focusable="false"><path d="M2 4.1 C 14 2.2 30 5.4 44 3.4 C 58 1.6 72 4.8 86 3.6"/></svg>
 
       <article class="item">
-        <h3>RealWorld API</h3>
-        <p class="body">A Go backend for the RealWorld social app.</p>
+        <h3>Portfolio app</h3>
+        <p class="body">The Angular admin dashboard I use to edit this site; it pulls my projects from the GitHub API.</p>
         <ul>
-          <li>Fiber v3, JWT auth, MongoDB, Swagger docs.</li>
+          <li>Angular 19.1, 24 components, SCSS.</li>
         </ul>
-        <p class="stack">Stack: Go, Fiber, MongoDB.</p>
-        <p class="item-links"><a href="https://github.com/ziadhanii/realworld-go-vue">Code</a></p>
+        <p class="stack">Stack: Angular 19, TypeScript, SCSS.</p>
+        <p class="item-links"><a href="https://github.com/ziadhanii/Portfolio-Client">Code</a></p>
       </article>
 
-      <p class="also">More on GitHub: a volunteer management API (.NET, Redis, SignalR) and 80+ public repositories. <a href="https://github.com/ziadhanii?tab=repositories">See all repositories</a>.</p>
+      <p class="also">Also public: GopherSocial, Survey Basket, Talabat, a Postman clone, and 80+ repositories. <a href="https://github.com/ziadhanii?tab=repositories">All of them</a></p>
+    </div>
+  </section>
+
+  <svg class="ornament" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.6 C 11.2 6.8 13.2 8.8 17.4 10 C 13.2 11.2 11.2 13.2 10 17.4 C 8.8 13.2 6.8 11.2 2.6 10 C 6.8 8.8 8.8 6.8 10 2.6 Z"/></svg>
+
+  <section id="stack">
+    <div class="head">
+      <h2><span class="num">II.</span> What I work with</h2>
+    </div>
+    <svg class="drawn rule" viewBox="0 0 600 7" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M2 3.6 C 96 5 160 2.4 250 4.2 C 334 5.8 406 2.6 490 4.4 C 536 5.4 570 3.4 598 4.2"/>
+    </svg>
+
+    <div class="col">
+      <dl class="facts">
+        <dt>Backend</dt>
+        <dd>C#, ASP.NET Core 10, EF Core 10, MediatR, FluentValidation, Mapster, ASP.NET Identity, JWT, Hangfire, SignalR</dd>
+        <dt>AI</dt>
+        <dd>Semantic Kernel 1.78, Qdrant vector search, provider failover across Gemini, OpenRouter and Groq</dd>
+        <dt>Data</dt>
+        <dd>SQL Server, Redis, MongoDB</dd>
+        <dt>Frontend</dt>
+        <dd>Angular 22 and 19, TypeScript, RxJS 7.8, PrimeNG 21, Tailwind 4, SCSS, service workers and web push</dd>
+        <dt>Go</dt>
+        <dd>Go 1.26, Fiber v3.7, JWT v5, MongoDB driver, Swagger</dd>
+        <dt>Delivery</dt>
+        <dd>Git, GitHub Actions, OpenAPI, Postman</dd>
+      </dl>
     </div>
   </section>
 
@@ -238,7 +278,7 @@
 
   <section id="experience">
     <div class="head">
-      <h2><span class="num">II.</span> Experience</h2>
+      <h2><span class="num">III.</span> Experience</h2>
     </div>
     <svg class="drawn rule" viewBox="0 0 600 7" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path d="M2 3.4 C 92 5.2 156 2.2 246 4 C 330 5.6 402 2.4 486 4.2 C 534 5.2 570 3.2 598 4"/>
@@ -266,9 +306,38 @@
         <p class="body">GPA 3.0/4.0 (very good).</p>
       </div>
 
-      <h3 class="label">Certifications</h3>
-      <p class="cert"><strong>Microsoft:</strong> Intelligent Applications Builder Associate (AB-410)</p>
-      <p class="cert"><strong>GitHub:</strong> Agentic AI Developer (GH-600)</p>
+    </div>
+  </section>
+
+  <svg class="ornament" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.6 C 11.2 6.8 13.2 8.8 17.4 10 C 13.2 11.2 11.2 13.2 10 17.4 C 8.8 13.2 6.8 11.2 2.6 10 C 6.8 8.8 8.8 6.8 10 2.6 Z"/></svg>
+
+  <section id="certs">
+    <div class="head">
+      <h2><span class="num">IV.</span> Certifications</h2>
+    </div>
+    <svg class="drawn rule" viewBox="0 0 600 7" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M2 3.4 C 98 5.2 162 2.2 252 4 C 336 5.6 408 2.4 492 4.2 C 536 5.2 572 3.2 598 4"/>
+    </svg>
+
+    <div class="col">
+      <ul class="certs">
+        <li>
+          <span class="cert-name">Microsoft Certified: AI Business Professional</span>
+          <span class="cert-meta">Microsoft · earned 12 December 2026 · credential 5578A1AF30A3C7F1 · certification 78993J-4A2E92</span>
+        </li>
+        <li>
+          <span class="cert-name">Microsoft Certified: AI Transformation Leader</span>
+          <span class="cert-meta">Microsoft · earned 10 December 2026 · credential F755255B550C3D90 · certification 68E6CW-858B4D</span>
+        </li>
+        <li>
+          <span class="cert-name">Intelligent Applications Builder Associate (AB-410)</span>
+          <span class="cert-meta">Microsoft · earned October 2026</span>
+        </li>
+        <li>
+          <span class="cert-name">Agentic AI Developer (GH-600)</span>
+          <span class="cert-meta">GitHub · earned August 2026</span>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -276,7 +345,7 @@
 
   <section id="contact">
     <div class="head">
-      <h2><span class="num">III.</span> Contact</h2>
+      <h2><span class="num">V.</span> Contact</h2>
     </div>
     <svg class="drawn rule" viewBox="0 0 600 7" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path d="M2 3.9 C 104 2.4 172 5.4 262 3.4 C 344 1.6 414 5 494 3.6 C 540 2.8 572 4.4 598 3.4"/>
