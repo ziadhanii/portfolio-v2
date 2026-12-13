@@ -251,7 +251,7 @@
     </div>
     <div class="plate">
       <svg class="plate-frame" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path d="M7 5 C 120 3 240 6.6 360 4.6 C 468 2.8 540 5.8 592 4.2 C 594.6 60 591 120 593.4 165 C 594.2 182 591.6 192 592.4 195.2 C 470 197 350 194.4 230 196.4 C 140 197.8 62 194.6 7.4 196.2 C 5 145 8 92 6 50 C 4.6 28 7.6 16 7 5 Z"/>
+        <path d="M9.4 6.8 C 84 2.2 176 8.6 268 4.2 C 372 0.6 480 8.2 590 3.4 C 594.8 9.6 590.6 14.2 593.8 20.4 C 597.2 66 591.4 118 595.6 158 C 598.2 178 592.8 190 596.4 196.8 C 498 200.4 384 192.6 262 197.2 C 172 200.6 76 192.4 8.6 198.2 C 3.2 192 8.8 184 5.4 176 C 2.6 128 8.4 84 4.6 44 C 1.8 28 8.2 14 9.4 6.8 Z"/>
       </svg>
       <div class="plate-inner">
         <div class="portrait">
@@ -266,7 +266,7 @@
                  fetchpriority="high">
           </picture>
           <svg class="portrait-frame" viewBox="0 0 120 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path d="M3.4 4.2 C 40 2.6 80 5.2 116.8 3.4 C 118.4 40 116.6 80 118.2 116.2 C 82 117.8 42 115.6 3.6 117.4 C 2 80 4.2 42 3.4 4.2 Z"/>
+            <path d="M4.6 3.2 C 30 0.6 62 6.2 96 2.4 C 106 1.2 114 2.2 117.4 4.6 C 119.8 14 116.2 30 118.6 52 C 121 74 115.4 96 117.8 116.6 C 106 119.4 84 114.6 60 118.2 C 40 121 16 115.4 4.2 118.4 C 1.2 104 6.4 84 3.4 62 C 0.8 42 5.6 20 4.6 3.2 Z"/>
           </svg>
         </div>
         <div class="plate-text">
@@ -325,13 +325,7 @@
         <p class="body">Pharmacy ordering: photograph a prescription, an AI reads it and builds a cart a pharmacist approves. Separate dashboards for pharmacies, suppliers, drivers and admins.</p>
         <ul>
           <li>Seven agents on Semantic Kernel, routed across Gemini, Groq and OpenRouter with circuit-breaker fallback.</li>
-          <li>Vision reader: Gemini turns a photo of a handwritten prescription into medicine names, doses and instructions.</li>
-          <li>Audit agent: checks the parsed prescription against the catalogue, builds the cart, then waits for a pharmacist.</li>
-          <li>Clinical safety agent: flags two drugs that should not be taken together, and any allergy.</li>
-          <li>Patient care agent: answers the patient's questions in the chat.</li>
-          <li>Inventory check agent: searches other branches when one pharmacy cannot fill the order.</li>
-          <li>Route agent: picks the shortest delivery route when an order splits across branches.</li>
-          <li>Forecasting agent: predicts coming shortages and suggests reorder points for the pharmacy admin.</li>
+          <li>Between them: reading a handwritten prescription, checking it against the catalogue and building the cart, flagging drugs that clash or allergies, answering patient questions, searching other branches for stock, routing split orders, and forecasting shortages.</li>
           <li><span class="mark-box">486 commits</span> of mine: <b class="key">224 on the backend, 262 on the frontend</b>.</li>
           <li><span class="circled snug">201 endpoints<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span>, <b class="key">48 controllers, 42 tables, 64 migrations</b>.</li>
           <li>Carts split across branches by stock and OSRM distance.</li>
@@ -460,6 +454,7 @@
     </svg>
 
     <div class="col">
+      
       <p class="body cert-count"><span class="circled">Four,<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span> every one verifiable.</p>
       <ul class="certs">
         <li>

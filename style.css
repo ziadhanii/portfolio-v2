@@ -350,10 +350,16 @@ a:hover { text-decoration-thickness: 2.4px; }
 }
 
 .certs { list-style: none; margin: 0; padding: 0; }
-.certs li { margin: 0 0 18px; padding-left: 14px; border-left: 1.5px solid rgba(122,36,31,0.3); }
+.certs li { margin: 0 0 24px; padding: 0; }
 .certs li::before { content: none; }
 .certs li:last-child { margin-bottom: 0; }
 .cert-name { display: block; font-size: 17px; font-weight: 700; line-height: 1.35; }
+
+/* each certification holds one line, so the four rows read at the same weight */
+@media (min-width: 760px) {
+  .cert-name { font-size: 16.5px; white-space: nowrap; }
+  .certs li { margin-bottom: 26px; }
+}
 .cert-meta { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muted); letter-spacing: 0.01em; }
 .cert { margin: 6px 0 0; font-size: 15.5px; }
 .cert strong {
@@ -770,16 +776,7 @@ li::before {
 
   .facts dt { break-after: avoid; }
 
-  #certs .certs {
-    column-count: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 58px;
-    row-gap: 18px;
-    align-items: start;
-  }
-
-  .certs li { margin-bottom: 0; }
+  #certs .certs { column-count: 1; }
 
   .certs li { break-inside: avoid; }
 
@@ -795,7 +792,7 @@ li::before {
   #projects .col,
   #experience .col,
   #stack .facts,
-  #certs .certs { column-gap: 64px; }
+
 
   .plate-inner { gap: 30px; padding: 22px 26px; }
 
@@ -1333,10 +1330,10 @@ section { margin-top: 34px; }
   }
 
   #projects .col > * { grid-column: 1 / -1; }
-  #projects .col > .item:nth-of-type(1) { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+  #projects .col > .item:nth-of-type(1) { grid-column: 1; grid-row: 1 / span 3; align-self: start; }
   #projects .col > .item:nth-of-type(2) { grid-column: 2; grid-row: 1; }
   #projects .col > .item:nth-of-type(3) { grid-column: 2; grid-row: 2; }
-  #projects .col > .item:nth-of-type(4) { grid-column: 1 / -1; grid-row: 3; }
+  #projects .col > .item:nth-of-type(4) { grid-column: 2; grid-row: 3; }
   #projects .col > .squiggle { display: none; }
   #projects .col > .col-rule { display: none; }
 }
