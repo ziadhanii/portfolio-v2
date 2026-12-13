@@ -756,12 +756,11 @@ li::before {
   #experience .col {
     column-count: 2;
     column-gap: 58px;
-    column-rule: 1px solid rgba(122, 36, 31, 0.16);
   }
 
   :root[data-theme="dark"] #projects .col,
   :root[data-theme="dark"] #experience .col {
-    column-rule-color: rgba(228, 145, 122, 0.22);
+    column-rule-color: transparent;
   }
 
   #projects .col > *,
@@ -1229,3 +1228,85 @@ section { margin-top: 34px; }
 }
 
 .cert-count { margin: 6px 0 14px; font-size: 15.5px; color: var(--muted); }
+
+/* ---------- the rule between the two project columns, drawn by hand ---------- */
+
+.col-rule { display: none; }
+
+@media (min-width: 1060px) {
+  #projects .col { position: relative; }
+
+  .col-rule {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 14px;
+    margin-left: -7px;
+    height: 100%;
+    color: rgba(122, 36, 31, 0.34);
+    pointer-events: none;
+  }
+
+  .col-rule path { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+
+  :root[data-theme="dark"] .col-rule { color: rgba(228, 145, 122, 0.34); }
+}
+
+/* ---------- the switch: the mark alone, no ring ---------- */
+
+.theme-toggle {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 0;
+  opacity: 0.85;
+}
+
+.utility { height: 34px; }
+
+.theme-toggle:hover { opacity: 1; }
+
+/* ---------- each project: a pen line down its side, bullets branching from it ---------- */
+
+#projects .col { background-image: none; padding-left: 0; }
+
+.item {
+  position: relative;
+  padding-left: 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='64'%3E%3Cpath d='M5 0 C 3.2 11, 6.8 21, 5 32 C 3.2 43, 6.9 53, 5 64' fill='none' stroke='%237a241f' stroke-width='1.4' stroke-linecap='round' opacity='0.6'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-position: 3px 0;
+  background-size: 10px 64px;
+}
+
+.item > ul > li {
+  position: relative;
+  padding-left: 1.35em;
+}
+
+.item > ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.35em;
+  top: 0.55em;
+  width: 1.35em;
+  height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='8'%3E%3Cpath d='M0 5.4 C 6 5.8, 12 3.4, 21 3.6' fill='none' stroke='%237a241f' stroke-width='1.2' stroke-linecap='round' opacity='0.55'/%3E%3C/svg%3E") no-repeat 0 50%;
+  background-size: 100% 8px;
+}
+
+:root[data-theme="dark"] .item {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='64'%3E%3Cpath d='M5 0 C 3.2 11, 6.8 21, 5 32 C 3.2 43, 6.9 53, 5 64' fill='none' stroke='%23e4917a' stroke-width='1.4' stroke-linecap='round' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] .item > ul > li::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='8'%3E%3Cpath d='M0 5.4 C 6 5.8, 12 3.4, 21 3.6' fill='none' stroke='%23e4917a' stroke-width='1.2' stroke-linecap='round' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 620px) {
+  .item { padding-left: 20px; }
+  .item > ul > li { padding-left: 1.2em; }
+  .item > ul > li::before { left: -1.2em; width: 1.2em; }
+}
