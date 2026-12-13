@@ -2,6 +2,24 @@
    White paper, dark ink, one accent, rules and marks drawn by hand.
    Plain CSS. No shadows, no gradients, no animation, no icons, no webfonts. */
 
+/* ---------- the type: one variable serif, subset and self-hosted ---------- */
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("assets/fonts/source-serif-4.woff2") format("woff2-variations");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("assets/fonts/source-serif-4-italic.woff2") format("woff2-variations");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   --paper: #f9f3e6;
   --paper-deep: #f2e9d4;
@@ -23,8 +41,8 @@ body {
   /* a faint paper fibre, so the page is not a blank screen */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
   color: var(--ink);
-  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style",
-    "URW Palladio L", P052, Georgia, "Times New Roman", Times, serif;
+  font-family: "Source Serif 4", "Palatino Linotype", Palatino, "Book Antiqua",
+    "URW Palladio L", Georgia, "Times New Roman", Times, serif;
   font-size: 18px;
   line-height: 1.62;
   font-kerning: normal;
@@ -351,8 +369,8 @@ main { padding-top: 0; }
 
 .lede {
   margin: 28px 0 0;
-  font-size: 19.5px;
-  line-height: 1.55;
+  font-size: 20.5px;
+  line-height: 1.5;
 }
 
 .circled {
@@ -628,7 +646,7 @@ li::before {
 
   .idx-note { font-size: 12.5px; }
 
-  .lede { font-size: 18px; margin-top: 26px; }
+  .lede { font-size: 19px; margin-top: 26px; }
 
   .avail { text-align: left; }
 
@@ -655,29 +673,6 @@ li::before {
   .subtitle { font-size: 10px; letter-spacing: 0.09em; }
   .meta { font-size: 9px; letter-spacing: 0.05em; }
 }
-
-/* ---------- the switch ---------- */
-
-.utility {
-  display: flex;
-  justify-content: flex-end;
-  padding: 16px 0 2px;
-}
-
-.theme-toggle {
-  font: inherit;
-  font-size: 11.5px;
-  font-variant: small-caps;
-  letter-spacing: 0.18em;
-  color: var(--muted);
-  background: none;
-  border: 0;
-  border-bottom: 1px dotted var(--rule);
-  padding: 2px 1px 3px;
-  cursor: pointer;
-}
-
-.theme-toggle:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 /* ---------- the second printing: same book, dark stock ---------- */
 
@@ -745,7 +740,7 @@ li::before {
 
   .index-row { font-size: 16.5px; }
 
-  .lede { font-size: 21.5px; }
+  .lede { font-size: 23px; }
 
   .avail { max-width: 760px; margin-left: auto; }
 
@@ -803,31 +798,51 @@ a.cert-name {
 
 a.cert-name:hover { color: var(--accent); }
 
-/* ---------- the switch, as a proper control ---------- */
+/* ---------- the switch: a mark in the corner, not a control ---------- */
 
-.utility { padding: 18px 0 4px; }
+.utility {
+  display: flex;
+  justify-content: flex-end;
+  height: 16px;
+  margin-right: -2px;
+}
 
 .theme-toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
   font: inherit;
-  font-size: 13px;
-  font-variant: small-caps;
-  letter-spacing: 0.1em;
-  color: var(--ink);
-  background: var(--paper-deep);
-  border: 1.5px solid var(--ink-rule);
-  border-radius: 4px 7px 5px 6px / 6px 5px 7px 4px;
-  padding: 7px 13px 8px;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
   cursor: pointer;
 }
 
-.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+/* the tap target stays 44px even though the mark is small */
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+.theme-toggle:hover { color: var(--accent); }
+
+.theme-toggle:focus-visible {
+  outline: 1.5px dashed var(--ink-rule);
+  outline-offset: 9px;
+}
 
 .theme-icon {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   display: block;
 }
 
@@ -835,7 +850,7 @@ a.cert-name:hover { color: var(--accent); }
 .theme-icon circle {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.4;
+  stroke-width: 1.3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -920,18 +935,190 @@ a.cert-name:hover { color: var(--accent); }
 
 /* ---------- pull the top of the page up ---------- */
 
-.masthead { padding-top: 20px; }
+/* the empty band was the masthead's own top padding plus a flow row holding
+   the theme switch above the plate; the switch now sits in a 16px row and the
+   padding is nearly gone, so the plate begins at the top of the page */
 
-.utility { padding: 4px 0 2px; }
+.masthead { padding-top: 8px; }
 
-.index { margin-top: 16px; }
+.utility { padding: 0; }
+
+.index { margin-top: 12px; }
+
+.lede { margin-top: 14px; }
 
 @media (max-width: 620px) {
-  .masthead { padding-top: 14px; }
-  .index { margin-top: 14px; }
+  .masthead { padding-top: 6px; }
+  .index { margin-top: 10px; }
+  .lede { margin-top: 12px; }
 }
 
 @media (min-width: 1060px) {
-  .utility { padding: 2px 0 10px; }
+  .masthead { padding-top: 10px; }
+  .utility { padding: 0; }
   .index { margin-top: 0; }
+  .lede { margin-top: 14px; }
+}
+
+/* a mark followed by punctuation sits tight against it */
+.circled.tight { margin-right: -11px; }
+
+/* ---------- experience: one ordered column, weighted by rank ---------- */
+
+@media (min-width: 1060px) {
+  #experience .col { column-count: 1; }
+}
+
+.entry:first-child { margin-top: 12px; }
+.entry.lead { margin-top: 28px; }
+.entry.lead h3 { font-size: 24px; }
+.entry.lead .org { font-size: 16.5px; }
+
+.entry.mid { margin-top: 28px; }
+.entry.mid h3 { font-size: 20px; }
+
+.entry.last { margin-top: 28px; }
+.entry.last h3 { font-size: 17px; }
+.entry.last .body { font-size: 16.5px; }
+.entry.last .date, .entry.last .org { font-size: 13px; }
+
+/* ---------- the header as a matched pair: plate and contents ---------- */
+
+@media (min-width: 1060px) {
+  .masthead .wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 54px;
+    align-items: stretch;
+  }
+
+  .plate { display: flex; height: 100%; }
+  .plate-inner { flex: 1 1 auto; gap: 26px; padding: 20px 22px; }
+
+  .portrait { width: 168px; }
+
+  .plate h1 { font-size: clamp(31px, 3.1vw, 41px); }
+
+  .index {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    margin: 0;
+  }
+}
+
+/* a comma after a circled word sits close, without touching the drawn line */
+.circled.snug { margin-right: -5px; }
+
+/* languages, set under the contact lines */
+.languages { margin-top: 10px; font-size: 16px; color: var(--muted); }
+
+/* the business section reads as three short paragraphs, so they breathe */
+#business .body + .body { margin-top: 12px; }
+
+/* ---------- the printed page: what a recruiter would print ---------- */
+
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    --paper: #ffffff;
+    --paper-deep: #ffffff;
+    --ink: #000000;
+    --ink-soft: #111111;
+    --muted: #333333;
+    --rule: #666666;
+    --ink-rule: #000000;
+    --accent: #7a241f;
+    --gold: #666666;
+    color-scheme: light;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .skip, .utility, .theme-toggle, .index, .index-label,
+  .copy, .ornament, .squiggle, .mark-underline,
+  .circle, .plate-frame, .portrait-frame, .drawn.rule { display: none !important; }
+
+  .wrap { max-width: none; padding: 0; margin: 0; }
+
+  .masthead { padding-top: 0; }
+  .masthead .wrap { display: block; }
+  .plate { padding: 0; break-inside: avoid; }
+  .plate-inner { background: none; padding: 0 0 8pt; border-bottom: 1px solid #000; gap: 14pt; }
+  .plate h1 { font-size: 24pt; }
+  .portrait { width: 74pt; padding: 0; transform: none; }
+  .portrait img { border: 1px solid #000; }
+  .subtitle { color: #000; }
+  .meta { color: #333; }
+
+  .lede { font-size: 11pt; margin-top: 10pt; }
+  .avail { text-align: left; margin-top: 6pt; font-size: 10pt; }
+
+  section { margin-top: 12pt; }
+  section + section { break-before: auto; }
+  .head h2 { font-size: 13pt; color: #000; margin: 0 0 4pt; }
+
+  #projects .col,
+  #experience .col,
+  .facts { column-count: 1 !important; background: none; padding-left: 0; }
+
+  .item, .entry, .facts dt, .certs li { break-inside: avoid; }
+  .item h3, .entry h3 { break-after: avoid; }
+
+  .body, .sub, .stack, .date, .org, .facts dd, .facts dt { color: #000; }
+  .stack { font-style: italic; }
+  .mark-box { border: 1px solid #000; }
+
+  a { color: #000; text-decoration: underline; }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    color: #333;
+    word-break: break-all;
+  }
+  a[href^="mailto"]::after,
+  a[href^="tel"]::after { content: ""; }
+
+  .foot { margin-top: 14pt; padding-bottom: 0; border-top: 1px solid #000; }
+}
+
+/* ---------- motion: an entrance, and the change of printing ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .plate-inner,
+  .index-row,
+  .mark-box,
+  .facts dd,
+  .item,
+  .entry,
+  .cert-name,
+  .mail a {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+
+  /* sections further down enter once, on transform and opacity only */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+    will-change: opacity, transform;
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  body, .plate-inner, .index-row, .mark-box, .facts dd, .item, .entry, .cert-name, .mail a { transition: none !important; }
 }

@@ -1,0 +1,18 @@
+{
+  "name": "Ziad Hany El-Desoky — Full-Stack Developer",
+  "short_name": "Ziad Hany",
+  "description": "Full-stack developer in Cairo. .NET APIs, Angular front ends, AI agents on Semantic Kernel, Dynamics 365 and Power BI.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f9f3e6",
+  "theme_color": "#f9f3e6",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
