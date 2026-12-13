@@ -900,3 +900,38 @@ a.cert-name:hover { color: var(--accent); }
 
   .masthead .wrap { column-gap: 76px; }
 }
+
+/* ---------- entries stand apart ---------- */
+
+.entry + .entry {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dotted rgba(138, 106, 47, 0.42);
+}
+
+:root[data-theme="dark"] .entry + .entry { border-top-color: rgba(176, 143, 85, 0.4); }
+
+/* Arabic sets in its own face, and a touch larger, since it reads smaller */
+.ar {
+  font-family: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, serif;
+  font-size: 1.06em;
+  line-height: 1;
+}
+
+/* ---------- pull the top of the page up ---------- */
+
+.masthead { padding-top: 20px; }
+
+.utility { padding: 4px 0 2px; }
+
+.index { margin-top: 16px; }
+
+@media (max-width: 620px) {
+  .masthead { padding-top: 14px; }
+  .index { margin-top: 14px; }
+}
+
+@media (min-width: 1060px) {
+  .utility { padding: 2px 0 10px; }
+  .index { margin-top: 0; }
+}
