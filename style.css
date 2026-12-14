@@ -260,13 +260,32 @@ a:hover { text-decoration-thickness: 2.4px; }
 
 /* the one line set as a quotation from a book, to catch the eye */
 .avail {
+  position: relative;
   margin: 12px 0 0;
+  padding-left: 26px;
   font-family: inherit;
   font-style: italic;
   font-size: 16.5px;
   letter-spacing: 0;
   text-align: left;
   color: var(--accent);
+}
+
+/* a pen rule down its left, the same pen as the column rules */
+.avail::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: -3px;
+  bottom: -3px;
+  width: 9px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='64'%3E%3Cpath d='M5 0 C 3.2 11, 6.8 21, 5 32 C 3.2 43, 6.9 53, 5 64' fill='none' stroke='%237a241f' stroke-width='1.9' stroke-linecap='round' opacity='0.85'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-size: 9px 64px;
+}
+
+:root[data-theme="dark"] .avail::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='64'%3E%3Cpath d='M5 0 C 3.2 11, 6.8 21, 5 32 C 3.2 43, 6.9 53, 5 64' fill='none' stroke='%23e4917a' stroke-width='1.9' stroke-linecap='round' opacity='0.8'/%3E%3C/svg%3E");
 }
 
 /* the load-bearing words, picked out the same way everywhere */
