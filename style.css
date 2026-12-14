@@ -259,7 +259,7 @@ a:hover { text-decoration-thickness: 2.4px; }
 .nb { white-space: nowrap; }
 
 /* one line set as if it were code, to catch the eye */
-.now {
+.avail {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   font-style: italic;
   font-size: 0.94em;
