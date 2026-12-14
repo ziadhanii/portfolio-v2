@@ -324,15 +324,15 @@
         <p class="sub">ITI graduation project, six people, I led it.</p>
         <p class="body">Pharmacy ordering: photograph a prescription, an AI reads it and builds a cart a pharmacist approves. Separate dashboards for pharmacies, suppliers, drivers and admins.</p>
         <ul>
-          <li>Seven AI agents on Semantic Kernel, switching between Gemini, Groq and OpenRouter when one fails.</li>
+          <li>Seven AI agents, switching between Gemini, Groq and OpenRouter when one fails.</li>
           <li>Between them: reading a handwritten prescription, checking it against the catalogue and building the cart, flagging drugs that clash or allergies, answering patient questions, searching other branches for stock, routing split orders, and forecasting shortages.</li>
           <li><span class="mark-box">486 commits</span> of mine: 224 on the backend, 262 on the frontend.</li>
           <li><span class="circled snug">201 endpoints<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span>, 48 controllers, 42 tables, 64 migrations.</li>
           <li>An order splits across branches by stock and driving distance (OSRM).</li>
-          <li>Live updates on every dashboard through four SignalR hubs, plus scheduled jobs on Hangfire.</li>
+          <li>Live updates on every dashboard, and scheduled jobs.</li>
           <li>Installs on a phone like an app (<span class="circled snug">PWA<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span>): service worker, offline shell, push notifications, install prompt, maskable icons.</li>
         </ul>
-        <p class="stack">Stack: ASP.NET Core, EF Core, SQL Server, Redis, Qdrant, Angular, PrimeNG, Tailwind.</p>
+        <p class="stack">Stack: ASP.NET Core, EF Core, SQL Server, Redis, SignalR, Hangfire, Semantic Kernel, Qdrant, Angular, PrimeNG, Tailwind.</p>
         <p class="item-links"><a href="https://pharma-link-front-end.vercel.app/">Live demo</a><svg class="arrow" viewBox="0 0 22 11" aria-hidden="true" focusable="false"><path d="M1 7.4 C 7 5.2 13 4.6 19 5.2"/><path d="M15.2 1.8 L19.4 5.2 L14.8 8.4"/></svg><span class="sep">·</span><a href="https://github.com/ziadhanii/PharmaLink-Backend">Backend</a><span class="sep">·</span><a href="https://github.com/ziadhanii/PharmaLink-Frontend">Frontend</a></p>
       </article>
 
@@ -344,9 +344,9 @@
         <p class="body">An API for restaurants and their dishes, split into four layers: API, application, domain, infrastructure.</p>
         <ul>
           <li>Ten endpoints over three controllers.</li>
-          <li>MediatR for requests, FluentValidation for input, ASP.NET Identity for accounts.</li>
+          <li>FluentValidation for input, ASP.NET Identity for accounts.</li>
         </ul>
-        <p class="stack">Stack: C#, .NET, EF Core, SQL Server.</p>
+        <p class="stack">Stack: C#, .NET, EF Core, SQL Server, MediatR.</p>
         <p class="item-links"><a href="https://github.com/ziadhanii/Restaurants-API">Code</a><svg class="arrow" viewBox="0 0 22 11" aria-hidden="true" focusable="false"><path d="M1 7.4 C 7 5.2 13 4.6 19 5.2"/><path d="M15.2 1.8 L19.4 5.2 L14.8 8.4"/></svg></p>
       </article>
 
@@ -354,11 +354,11 @@
 
       <article class="item">
         <h3>RealWorld API</h3>
-        <p class="body">Go backend for RealWorld, a standard test project for social publishing: accounts, profiles and the API its front ends expect.</p>
+        <p class="body">Backend for RealWorld, a standard test project for social publishing: accounts, profiles and the API its front ends expect.</p>
         <ul>
-          <li>Fiber for the HTTP layer, JWT auth, MongoDB, Swagger.</li>
           <li>Signup, signin, profile, with validation and password hashing.</li>
         </ul>
+        <p class="stack">Stack: Go, Fiber, MongoDB, JWT, Swagger.</p>
         <p class="item-links"><a href="https://github.com/ziadhanii/realworld-go-vue">Code</a><svg class="arrow" viewBox="0 0 22 11" aria-hidden="true" focusable="false"><path d="M1 7.4 C 7 5.2 13 4.6 19 5.2"/><path d="M15.2 1.8 L19.4 5.2 L14.8 8.4"/></svg></p>
       </article>
 
@@ -366,7 +366,7 @@
 
       <article class="item">
         <h3>Portfolio app</h3>
-        <p class="body">The Angular dashboard I edit this site with: content, projects pulled from the GitHub API, 24 components.</p>
+        <p class="body">The dashboard I edit this site with: content, projects pulled from the GitHub API, 24 components.</p>
         <p class="stack">Stack: Angular, TypeScript, SCSS.</p>
         <p class="item-links"><a href="https://github.com/ziadhanii/Portfolio-Client">Code</a><svg class="arrow" viewBox="0 0 22 11" aria-hidden="true" focusable="false"><path d="M1 7.4 C 7 5.2 13 4.6 19 5.2"/><path d="M15.2 1.8 L19.4 5.2 L14.8 8.4"/></svg></p>
       </article>
@@ -387,38 +387,22 @@
 
     <div class="col">
       <dl class="facts">
-        <div class="fact">
-          <dt>Languages</dt>
-          <dd>C#, C++, Go, Java, JavaScript, Ruby, Rust, TypeScript</dd>
-        </div>
-        <div class="fact">
-          <dt>Backend</dt>
-          <dd>ASP.NET Core, EF Core, MediatR, SignalR, Hangfire, Node.js (Express, NestJS), Go (Fiber), REST APIs, JWT, Stripe</dd>
-        </div>
-        <div class="fact">
-          <dt>Frontend</dt>
-          <dd>Angular (RxJS, PrimeNG, Tailwind, SCSS), Vue (Pinia, Vuex), Blazor, Bootstrap, Leaflet, service workers, web push</dd>
-        </div>
-        <div class="fact">
-          <dt>Data</dt>
-          <dd>SQL Server, PostgreSQL, MySQL, SQLite, MongoDB, Redis, Qdrant</dd>
-        </div>
-        <div class="fact">
-          <dt>AI</dt>
-          <dd>Semantic Kernel agents, routing across Gemini, Groq and OpenRouter, vision extraction, RAG over Qdrant, MCP</dd>
-        </div>
-        <div class="fact">
-          <dt>Microsoft business apps</dt>
-          <dd>Dynamics 365 CRM (Dataverse, security roles, SLAs), Power Apps, Power Automate, Power BI</dd>
-        </div>
-        <div class="fact">
-          <dt>Architecture and practice</dt>
-          <dd>Clean architecture, CQRS, SOLID, design patterns, dependency injection, event-driven, unit testing, Agile</dd>
-        </div>
-        <div class="fact">
-          <dt>Cloud and tools</dt>
-          <dd>GitHub Actions, AWS, Docker, CI/CD, Git, Postman, Swagger, Serilog</dd>
-        </div>
+        <dt>Languages</dt>
+        <dd>C#, C++, Go, Java, JavaScript, Ruby, Rust, TypeScript</dd>
+        <dt>Backend</dt>
+        <dd>ASP.NET Core, EF Core, MediatR, SignalR, Hangfire, Node.js (Express, NestJS), Go (Fiber), REST APIs, JWT, Stripe</dd>
+        <dt>Frontend</dt>
+        <dd>Angular (RxJS, PrimeNG, Tailwind, SCSS), Vue (Pinia, Vuex), Blazor, Bootstrap, Leaflet, service workers, web push</dd>
+        <dt>Data</dt>
+        <dd>SQL Server, PostgreSQL, MySQL, SQLite, MongoDB, Redis, Qdrant</dd>
+        <dt>AI</dt>
+        <dd>Semantic Kernel agents, routing across Gemini, Groq and OpenRouter, vision extraction, RAG over Qdrant, MCP</dd>
+        <dt>Microsoft business apps</dt>
+        <dd>Dynamics 365 CRM (Dataverse, security roles, SLAs), Power Apps, Power Automate, Power BI</dd>
+        <dt>Architecture and practice</dt>
+        <dd>Clean architecture, CQRS, SOLID, design patterns, dependency injection, event-driven, unit testing, Agile</dd>
+        <dt>Cloud and tools</dt>
+        <dd>GitHub Actions, AWS, Docker, CI/CD, Git, Postman, Swagger, Serilog</dd>
       </dl>
     </div>
   </section>

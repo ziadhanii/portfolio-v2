@@ -351,24 +351,20 @@ a:hover { text-decoration-thickness: 2.4px; }
 
 /* ---------- facts list, certifications, also-public ---------- */
 
-.facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; margin: 4px 0 0; }
-.fact dt {
-  margin: 0;
+.facts { margin: 0; }
+.facts dt {
+  margin: 15px 0 0;
   font-variant: small-caps;
-  letter-spacing: 0.09em;
-  font-size: 14px;
+  letter-spacing: 0.08em;
+  font-size: 14.5px;
   color: var(--accent);
 }
-.fact dd {
-  margin: 8px 0 0;
+.facts dt:first-child { margin-top: 0; }
+.facts dd {
+  margin: 2px 0 0;
   font-size: 16.5px;
-  line-height: 1.68;
+  line-height: 1.55;
   color: var(--ink-soft);
-}
-
-/* wide enough for two blocks, with a gutter wide enough to read as two pages */
-@media (min-width: 820px) {
-  .facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; row-gap: 38px; }
 }
 
 .certs { list-style: none; margin: 0; padding: 0; }
@@ -807,7 +803,9 @@ li::before {
   #projects .col > *,
   #experience .entry { break-inside: avoid; }
 
-  .fact { break-inside: avoid; }
+  #stack .facts { column-count: 2; column-gap: 58px; }
+
+  .facts dt { break-after: avoid; }
 
   #certs .certs { column-count: 1; }
 
