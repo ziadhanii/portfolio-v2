@@ -52,8 +52,7 @@
   } catch (err) {}
 })();
 </script>
-<link rel="preload" href="assets/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/pagella-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 
 <script type="application/ld+json">
@@ -325,13 +324,13 @@
         <p class="sub">ITI graduation project, six people, I led it.</p>
         <p class="body">Pharmacy ordering: photograph a prescription, an AI reads it and builds a cart a pharmacist approves. Separate dashboards for pharmacies, suppliers, drivers and admins.</p>
         <ul>
-          <li>Seven agents on Semantic Kernel, routed across Gemini, Groq and OpenRouter with circuit-breaker fallback.</li>
+          <li>Seven AI agents on Semantic Kernel, switching between Gemini, Groq and OpenRouter when one fails.</li>
           <li>Between them: reading a handwritten prescription, checking it against the catalogue and building the cart, flagging drugs that clash or allergies, answering patient questions, searching other branches for stock, routing split orders, and forecasting shortages.</li>
           <li><span class="mark-box">486 commits</span> of mine: 224 on the backend, 262 on the frontend.</li>
           <li><span class="circled snug">201 endpoints<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span>, 48 controllers, 42 tables, 64 migrations.</li>
-          <li>Carts split across branches by stock and OSRM distance.</li>
-          <li>Four SignalR hubs, Hangfire jobs.</li>
-          <li>Installs as a <b class="key">PWA</b>: service worker, offline shell, push notifications, install prompt, maskable icons.</li>
+          <li>An order splits across branches by stock and driving distance (OSRM).</li>
+          <li>Live updates on every dashboard through four SignalR hubs, plus scheduled jobs on Hangfire.</li>
+          <li>Installs on a phone like an app (<b class="key">PWA</b>): service worker, offline shell, push notifications, install prompt, maskable icons.</li>
         </ul>
         <p class="stack">Stack: ASP.NET Core, EF Core, SQL Server, Redis, Hangfire, SignalR, Semantic Kernel, Qdrant, Angular, PrimeNG, Tailwind.</p>
         <p class="item-links"><a href="https://pharma-link-front-end.vercel.app/">Live demo</a><svg class="arrow" viewBox="0 0 22 11" aria-hidden="true" focusable="false"><path d="M1 7.4 C 7 5.2 13 4.6 19 5.2"/><path d="M15.2 1.8 L19.4 5.2 L14.8 8.4"/></svg><span class="sep">·</span><a href="https://github.com/ziadhanii/PharmaLink-Backend">Backend</a><span class="sep">·</span><a href="https://github.com/ziadhanii/PharmaLink-Frontend">Frontend</a></p>
@@ -342,7 +341,7 @@
       <div class="side">
 <article class="item">
         <h3>Restaurants-API</h3>
-        <p class="body">REST API for restaurants and their dishes, split into four projects: API, application, domain and infrastructure.</p>
+        <p class="body">An API for restaurants and their dishes, split into four layers: API, application, domain, infrastructure.</p>
         <ul>
           <li>Ten endpoints over three controllers.</li>
           <li>MediatR, FluentValidation, EF Core over SQL Server, ASP.NET Identity.</li>
@@ -355,7 +354,7 @@
 
       <article class="item">
         <h3>RealWorld API</h3>
-        <p class="body">Go backend for the RealWorld social publishing spec: accounts, profiles and the API the RealWorld front ends expect.</p>
+        <p class="body">Go backend for RealWorld, a standard test project for social publishing: accounts, profiles and the API its front ends expect.</p>
         <ul>
           <li>Fiber on Go, JWT auth, MongoDB driver, Swagger.</li>
           <li>Signup, signin, profile, with validation and password hashing.</li>

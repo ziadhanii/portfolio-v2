@@ -5,33 +5,25 @@
 /* ---------- the type: a Palatino for every machine, subset and self-hosted ---------- */
 
 @font-face {
-  font-family: "Roboto";
-  src: url("assets/fonts/roboto.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "Pagella";
+  src: url("assets/fonts/pagella-regular.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Roboto";
-  src: url("assets/fonts/roboto-italic.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Playfair Display";
-  src: url("assets/fonts/playfair.woff2") format("woff2");
-  font-weight: 400 900;
+  font-family: "Pagella";
+  src: url("assets/fonts/pagella-bold.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Playfair Display";
-  src: url("assets/fonts/playfair-italic.woff2") format("woff2");
-  font-weight: 400 900;
+  font-family: "Pagella";
+  src: url("assets/fonts/pagella-italic.woff2") format("woff2");
+  font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
@@ -47,8 +39,6 @@
   --accent: #7a241f;
   --gold: #a0782f;
   --measure: 620px;
-  --text: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  --display: "Playfair Display", Georgia, "Times New Roman", serif;
 }
 
 * { box-sizing: border-box; }
@@ -59,7 +49,8 @@ body {
   /* a faint paper fibre, so the page is not a blank screen */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
   color: var(--ink);
-  font-family: var(--text);
+  font-family: "Pagella", "Palatino Linotype", Palatino, "Book Antiqua",
+    "URW Palladio L", Georgia, "Times New Roman", Times, serif;
   font-size: 18px;
   line-height: 1.62;
   font-kerning: normal;
@@ -269,10 +260,12 @@ a:hover { text-decoration-thickness: 2.4px; }
 
 /* one line set as if it were code, to catch the eye */
 .avail {
+  margin: 10px 0 0;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   font-style: italic;
-  font-size: 0.94em;
+  font-size: 14.5px;
   letter-spacing: 0;
+  text-align: left;
   color: var(--accent);
 }
 
@@ -284,7 +277,6 @@ a:hover { text-decoration-thickness: 2.4px; }
 }
 
 .plate h1 {
-  font-family: var(--display);
   margin: 0 0 7px;
   font-size: clamp(27px, 3.6vw, 38px);
   line-height: 1.05;
@@ -436,13 +428,6 @@ main { padding-top: 0; }
   pointer-events: none;
 }
 
-.avail {
-  margin: 12px 0 0;
-  text-align: right;
-  font-size: 15.5px;
-  font-style: italic;
-  color: var(--muted);
-}
 
 /* ---------- sections ---------- */
 
@@ -457,7 +442,6 @@ section { margin-top: 14px; }
 }
 
 h2 {
-  font-family: var(--display);
   margin: 0;
   font-size: 21px;
   font-weight: 600;
@@ -496,7 +480,6 @@ h2 .num {
 
 .item h3,
 .entry h3 {
-  font-family: var(--display);
   margin: 0;
   font-size: 20px;
   line-height: 1.35;
@@ -809,8 +792,6 @@ li::before {
   .index-row { font-size: 16.5px; }
 
   .lede { font-size: 23px; }
-
-  .avail { max-width: 760px; margin-left: auto; }
 
   #projects .col,
   #experience .col {
@@ -1286,15 +1267,6 @@ section { margin-top: 34px; }
   .plate h1 { animation: none !important; }
 }
 
-/* the availability note: one quiet line, set with the body, not apart from it */
-.avail {
-  margin: 10px 0 0;
-  font-size: 14.5px;
-  font-style: normal;
-  text-align: left;
-  letter-spacing: 0.01em;
-  color: var(--muted);
-}
 
 .cert-count { margin: 6px 0 14px; font-size: 15.5px; color: var(--muted); }
 
