@@ -5,25 +5,33 @@
 /* ---------- the type: a Palatino for every machine, subset and self-hosted ---------- */
 
 @font-face {
-  font-family: "Pagella";
-  src: url("assets/fonts/pagella-regular.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Roboto";
+  src: url("assets/fonts/roboto.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Pagella";
-  src: url("assets/fonts/pagella-bold.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "Roboto";
+  src: url("assets/fonts/roboto-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("assets/fonts/playfair.woff2") format("woff2");
+  font-weight: 400 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Pagella";
-  src: url("assets/fonts/pagella-italic.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Playfair Display";
+  src: url("assets/fonts/playfair-italic.woff2") format("woff2");
+  font-weight: 400 900;
   font-style: italic;
   font-display: swap;
 }
@@ -39,6 +47,8 @@
   --accent: #7a241f;
   --gold: #a0782f;
   --measure: 620px;
+  --text: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --display: "Playfair Display", Georgia, "Times New Roman", serif;
 }
 
 * { box-sizing: border-box; }
@@ -49,8 +59,7 @@ body {
   /* a faint paper fibre, so the page is not a blank screen */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
   color: var(--ink);
-  font-family: "Pagella", "Palatino Linotype", Palatino, "Book Antiqua",
-    "URW Palladio L", Georgia, "Times New Roman", Times, serif;
+  font-family: var(--text);
   font-size: 18px;
   line-height: 1.62;
   font-kerning: normal;
@@ -275,6 +284,7 @@ a:hover { text-decoration-thickness: 2.4px; }
 }
 
 .plate h1 {
+  font-family: var(--display);
   margin: 0 0 7px;
   font-size: clamp(27px, 3.6vw, 38px);
   line-height: 1.05;
@@ -349,20 +359,24 @@ a:hover { text-decoration-thickness: 2.4px; }
 
 /* ---------- facts list, certifications, also-public ---------- */
 
-.facts { margin: 0; }
-.facts dt {
-  margin: 15px 0 0;
+.facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; margin: 4px 0 0; }
+.fact dt {
+  margin: 0;
   font-variant: small-caps;
-  letter-spacing: 0.08em;
-  font-size: 14.5px;
+  letter-spacing: 0.09em;
+  font-size: 14px;
   color: var(--accent);
 }
-.facts dt:first-child { margin-top: 0; }
-.facts dd {
-  margin: 2px 0 0;
+.fact dd {
+  margin: 8px 0 0;
   font-size: 16.5px;
-  line-height: 1.55;
+  line-height: 1.68;
   color: var(--ink-soft);
+}
+
+/* wide enough for two blocks, with a gutter wide enough to read as two pages */
+@media (min-width: 820px) {
+  .facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; row-gap: 38px; }
 }
 
 .certs { list-style: none; margin: 0; padding: 0; }
@@ -443,6 +457,7 @@ section { margin-top: 14px; }
 }
 
 h2 {
+  font-family: var(--display);
   margin: 0;
   font-size: 21px;
   font-weight: 600;
@@ -481,6 +496,7 @@ h2 .num {
 
 .item h3,
 .entry h3 {
+  font-family: var(--display);
   margin: 0;
   font-size: 20px;
   line-height: 1.35;
@@ -810,9 +826,7 @@ li::before {
   #projects .col > *,
   #experience .entry { break-inside: avoid; }
 
-  #stack .facts { column-count: 2; column-gap: 58px; }
-
-  .facts dt { break-after: avoid; }
+  .fact { break-inside: avoid; }
 
   #certs .certs { column-count: 1; }
 
