@@ -803,8 +803,6 @@ li::before {
   #projects .col > *,
   #experience .entry { break-inside: avoid; }
 
-  #stack .facts { column-count: 2; column-gap: 58px; }
-
   .facts dt { break-after: avoid; }
 
   #certs .certs { column-count: 1; }
