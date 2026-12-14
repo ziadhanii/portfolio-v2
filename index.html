@@ -330,9 +330,9 @@
           <li><span class="circled snug">201 endpoints<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span>, 48 controllers, 42 tables, 64 migrations.</li>
           <li>An order splits across branches by stock and driving distance (OSRM).</li>
           <li>Live updates on every dashboard through four SignalR hubs, plus scheduled jobs on Hangfire.</li>
-          <li>Installs on a phone like an app (<b class="key">PWA</b>): service worker, offline shell, push notifications, install prompt, maskable icons.</li>
+          <li>Installs on a phone like an app (<span class="circled snug">PWA<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span>): service worker, offline shell, push notifications, install prompt, maskable icons.</li>
         </ul>
-        <p class="stack">Stack: ASP.NET Core, EF Core, SQL Server, Redis, Hangfire, SignalR, Semantic Kernel, Qdrant, Angular, PrimeNG, Tailwind.</p>
+        <p class="stack">Stack: ASP.NET Core, EF Core, SQL Server, Redis, Qdrant, Angular, PrimeNG, Tailwind.</p>
         <p class="item-links"><a href="https://pharma-link-front-end.vercel.app/">Live demo</a><svg class="arrow" viewBox="0 0 22 11" aria-hidden="true" focusable="false"><path d="M1 7.4 C 7 5.2 13 4.6 19 5.2"/><path d="M15.2 1.8 L19.4 5.2 L14.8 8.4"/></svg><span class="sep">·</span><a href="https://github.com/ziadhanii/PharmaLink-Backend">Backend</a><span class="sep">·</span><a href="https://github.com/ziadhanii/PharmaLink-Frontend">Frontend</a></p>
       </article>
 
@@ -344,9 +344,9 @@
         <p class="body">An API for restaurants and their dishes, split into four layers: API, application, domain, infrastructure.</p>
         <ul>
           <li>Ten endpoints over three controllers.</li>
-          <li>MediatR, FluentValidation, EF Core over SQL Server, ASP.NET Identity.</li>
+          <li>MediatR for requests, FluentValidation for input, ASP.NET Identity for accounts.</li>
         </ul>
-        <p class="stack">Stack: C#, .NET, EF Core, SQL Server, MediatR.</p>
+        <p class="stack">Stack: C#, .NET, EF Core, SQL Server.</p>
         <p class="item-links"><a href="https://github.com/ziadhanii/Restaurants-API">Code</a><svg class="arrow" viewBox="0 0 22 11" aria-hidden="true" focusable="false"><path d="M1 7.4 C 7 5.2 13 4.6 19 5.2"/><path d="M15.2 1.8 L19.4 5.2 L14.8 8.4"/></svg></p>
       </article>
 
@@ -356,10 +356,9 @@
         <h3>RealWorld API</h3>
         <p class="body">Go backend for RealWorld, a standard test project for social publishing: accounts, profiles and the API its front ends expect.</p>
         <ul>
-          <li>Fiber on Go, JWT auth, MongoDB driver, Swagger.</li>
+          <li>Fiber for the HTTP layer, JWT auth, MongoDB, Swagger.</li>
           <li>Signup, signin, profile, with validation and password hashing.</li>
         </ul>
-        <p class="stack">Stack: Go, Fiber, MongoDB, JWT, Swagger.</p>
         <p class="item-links"><a href="https://github.com/ziadhanii/realworld-go-vue">Code</a><svg class="arrow" viewBox="0 0 22 11" aria-hidden="true" focusable="false"><path d="M1 7.4 C 7 5.2 13 4.6 19 5.2"/><path d="M15.2 1.8 L19.4 5.2 L14.8 8.4"/></svg></p>
       </article>
 
@@ -368,9 +367,6 @@
       <article class="item">
         <h3>Portfolio app</h3>
         <p class="body">The Angular dashboard I edit this site with: content, projects pulled from the GitHub API, 24 components.</p>
-        <ul>
-          <li>Angular, TypeScript, SCSS.</li>
-        </ul>
         <p class="stack">Stack: Angular, TypeScript, SCSS.</p>
         <p class="item-links"><a href="https://github.com/ziadhanii/Portfolio-Client">Code</a><svg class="arrow" viewBox="0 0 22 11" aria-hidden="true" focusable="false"><path d="M1 7.4 C 7 5.2 13 4.6 19 5.2"/><path d="M15.2 1.8 L19.4 5.2 L14.8 8.4"/></svg></p>
       </article>
@@ -448,8 +444,8 @@
         <p class="date">Sep 2021 – Jun 2025</p>
         <h3>BSc Computer Science</h3>
         <p class="org">Tanta University</p>
-        <p class="body">GPA 3.0/4.0 (very good), grade <b class="key">B-</b>.</p>
-        <p class="body"><span class="pick">Graduation project</span>: <span class="circled snug">Taw3ny<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span>, grade <b class="key">A+</b>. A volunteer and charity platform: charities post opportunities, volunteers apply, and the system tracks attendance, hours, daily tasks, identity checks and statistics, with a chatbot for the questions people ask repeatedly. ASP.NET Core, EF Core, SQL Server, Redis, SignalR, JWT, social login.</p>
+        <p class="body">GPA 3.0/4.0 (very good), grade <span class="circled snug">B-<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span>.</p>
+        <p class="body"><span class="pick">Graduation project</span>: <span class="circled snug">Taw3ny<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span>, grade <span class="circled snug">A+<svg class="circle" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 4 C 58 2.4 8 14 5 32 C 2.6 50 46 60.6 118 59.4 C 186 58.2 234 48 235 31 C 236 13 182 3.4 108 4.6 C 72 5.2 34 8.6 18 13"/></svg></span>. A volunteer and charity platform: charities post opportunities, volunteers apply, and the system tracks attendance, hours, daily tasks, identity checks and statistics, with a chatbot for the questions people ask repeatedly. ASP.NET Core, EF Core, SQL Server, Redis, SignalR, JWT, social login.</p>
         <p class="item-links"><a href="https://github.com/ziadhanii/VoluNet-API">API</a><span class="sep">·</span><a href="https://github.com/ziadhanii/VoluNet-HTML">Landing page</a></p>
       </div>
 
@@ -457,7 +453,8 @@
         <p class="date">Jul 2024 – Sep 2024</p>
         <h3>Backend (.NET) Intern</h3>
         <p class="org">Apps Square Academy Training, Tanta</p>
-        <p class="body">ASP.NET Core APIs in clean architecture with CQRS. The capstone was a boat and trip booking system: admins, boat owners and customers each get their own view, with bookings, availability and roles handled in the API.</p>
+        <p class="body">ASP.NET Core APIs in clean architecture with CQRS.</p>
+        <p class="body">Capstone: a boat and trip booking system, with admins, boat owners and customers each getting their own view, and bookings, availability and roles handled in the API.</p>
         <p class="item-links"><a href="https://github.com/ziadhanii/boat-rental-system">Code</a><svg class="arrow" viewBox="0 0 22 11" aria-hidden="true" focusable="false"><path d="M1 7.4 C 7 5.2 13 4.6 19 5.2"/><path d="M15.2 1.8 L19.4 5.2 L14.8 8.4"/></svg></p>
       </div>
 
